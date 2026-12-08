@@ -26,12 +26,13 @@ This repository contains the add-ons, not the upstream server or a database dump
 | Linux | `bash bin/linux/odoo.sh` |
 | Windows Command Prompt | `bin\windows\odoo.bat` |
 
-Both launchers forward Odoo arguments. Override the default paths with `ODOO_PYTHON`, `ODOO_ENTRYPOINT`, or `ODOO_CONFIG` when needed.
+Both launchers forward Odoo arguments. Override the default paths with `ODOO_PYTHON`, `ODOO_ENTRYPOINT`, or `ODOO_CONFIG` when needed. On Linux, relative overrides resolve from the project root even when you start the launcher elsewhere. Use absolute overrides on Windows if launching from another directory.
 
 ## Verify without a server
 
 ```sh
 python3 tools/check_addons.py
+python3 -B -m unittest discover -s tools -p 'test_*.py'  # Linux launcher
 ```
 
 The [checker](tools/check_addons.py) validates Python syntax, XML, CSV shape, and file references in add-on manifest data and demo lists. It does not install models or test transactions. The last maintenance pass exercised Linux argument handling with a local stand-in; a real Odoo/PostgreSQL setup and the Windows launcher were not run.
