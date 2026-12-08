@@ -1,19 +1,39 @@
-# odoo-final-project
-Odoo Bachelor Graduation final project - HUST
+# HUST Garment
+
+**An Odoo 17 add-on suite for a garment business**, created as a bachelor graduation project at HUST. The custom modules cover samples, orders, materials and stock, production, and user permissions.
+
+## Module map
+
+[HUST Garment](local/hust_garment/__manifest__.py) is the top-level app. Its manifest installs the supporting modules together.
+
+| Add-on | Role |
+| --- | --- |
+| `garment_base` | Shared records, sequences, and back-office components |
+| `garment_authorization` | User and group permissions |
+| `garment_sample` and `garment_order` | Sample records and order workflows |
+| `garment_inventory` and `garment_production` | Stock and material tracking, production workflows |
 
 ## Run locally
 
-This repository contains custom modules for Odoo 17, not the upstream Odoo
-server. Put a checkout of upstream Odoo 17.0 in `src/odoo`, create a local
-`.venv`, and install the upstream requirements. Set up a local PostgreSQL
-database and create an untracked `odoo.cfg` with your own connection details.
-Include both `src/odoo/addons` and `local` in its `addons_path`.
+This repository contains the add-ons, not the upstream server or a database dump.
 
-Run `bash bin/linux/odoo.sh` on Linux or `bin\windows\odoo.bat` on Windows.
-Both launchers accept normal Odoo arguments and optional `ODOO_PYTHON`,
-`ODOO_ENTRYPOINT`, and `ODOO_CONFIG` overrides. Relative config and add-on
-paths are resolved from this checkout. Logs are no longer removed at launch.
+1. Check out **Odoo 17.0** under `src/odoo`, create `.venv`, and install the upstream requirements. Install the Python packages declared by the add-ons as well, including `xlsxwriter` and `reportlab`.
+2. Set up a test PostgreSQL database. Create a local, untracked `odoo.cfg` with its connection details and an `addons_path` that includes both `src/odoo/addons` and `local`.
+3. Start the server using the launcher below. In Odoo Apps, refresh the app list and install **HUST Garment** on the test database.
 
-Run `python3 tools/check_addons.py` for a source-only Python, XML, CSV and manifest check.
+| Platform | From the repository root |
+| --- | --- |
+| Linux | `bash bin/linux/odoo.sh` |
+| Windows Command Prompt | `bin\windows\odoo.bat` |
 
-Run `python3 tools/check_addons.py` for a source-only Python, XML, CSV and manifest check.
+Both launchers forward Odoo arguments. Override the default paths with `ODOO_PYTHON`, `ODOO_ENTRYPOINT`, or `ODOO_CONFIG` when needed.
+
+## Verify without a server
+
+```sh
+python3 tools/check_addons.py
+```
+
+The [checker](tools/check_addons.py) validates Python syntax, XML, CSV shape, and file references in add-on manifest data and demo lists. It does not install models or test transactions. The last maintenance pass exercised Linux argument handling with a local stand-in; a real Odoo/PostgreSQL setup and the Windows launcher were not run.
+
+The [top-level Odoo manifest](local/hust_garment/__manifest__.py) credits **Phung Minh Chien** and identifies the add-on license.
